@@ -29,8 +29,25 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy on Cloudflare Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project uses Next.js static export. Run `pnpm build` to generate the site in `out/`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use these Cloudflare Pages build settings:
+
+- Framework preset: Next.js (Static HTML Export)
+- Build command: `pnpm build`
+- Build output directory: `out`
+
+Cloudflare Pages supplies `CF_PAGES_PROJECT_NAME` automatically, so canonical URLs, the
+sitemap, and social metadata use the stable `*.pages.dev` project URL before a custom
+domain is connected. When you add a custom domain, set the `SITE_URL` environment
+variable to its full origin, for example `https://althaf.dev`.
+`NEXT_PUBLIC_SITE_URL` is also supported as a fallback. Local development uses
+`http://localhost:3000` when none of these values are available.
+
+Pages serves and caches the exported files without a Next.js server. Cache Components and the `instant` route config are not used for this static export. Images are served directly because the Next.js image optimizer requires a server. GitHub activity loads in the browser.
+
+Use `pnpm dev` for local development. `next start` does not serve static exports; preview production output with a static file server pointed at `out/`.
+
+See the [Cloudflare Pages static Next.js guide](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/).
