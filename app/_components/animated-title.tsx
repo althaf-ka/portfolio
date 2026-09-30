@@ -35,5 +35,3 @@ export function AnimatedTitle() {
     </div>
   );
 }
-
-export default AnimatedTitle;

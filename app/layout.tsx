@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Container } from "@/components/common/container";
 import { Navbar } from "@/components/common/navbar";
+import { InteractionFeedback } from "@/components/common/interaction-feedback";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/config/site";
 
 const geistSans = Geist({
@@ -57,6 +58,7 @@ export default function RootLayout({
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans")}
     >
       <body className="min-h-full flex flex-col">
+        <InteractionFeedback />
         <TooltipProvider>
           <Container>
             <Navbar />

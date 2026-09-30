@@ -5,27 +5,26 @@ import {
   SpeakerHighIcon,
   SpeakerSlashIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { sound, haptics } from "@/lib/feedback";
+import { sound } from "@/lib/feedback/sound";
+import { useFeedback } from "@/hooks/use-feedback";
 
 export function SoundToggle({ className = "" }: { className?: string }) {
+  const feedback = useFeedback();
   const isEnabled = useSyncExternalStore(
     sound.subscribe,
     sound.getSnapshot,
     sound.getServerSnapshot
   );
 
-  const handleToggle = () => {
-    const next = sound.toggle();
-    if (next) {
-      sound.playClick();
-    }
-    haptics.trigger("selection");
-  };
-
   return (
     <button
       type="button"
-      onClick={handleToggle}
+      onClick={() => {
+        sound.toggle();
+        feedback({ preset: "toggle" });
+      }}
+      data-feedback="off"
+      aria-pressed={isEnabled}
       aria-label={isEnabled ? "Mute sound" : "Unmute sound"}
       className={`text-muted-foreground hover:text-foreground transition-colors ${className}`}
     >
@@ -37,5 +36,3 @@ export function SoundToggle({ className = "" }: { className?: string }) {
     </button>
   );
 }
-
-export default SoundToggle;

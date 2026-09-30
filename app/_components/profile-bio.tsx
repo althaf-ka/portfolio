@@ -85,5 +85,3 @@ export function ProfileBio() {
     </div>
   );
 }
-
-export default ProfileBio;

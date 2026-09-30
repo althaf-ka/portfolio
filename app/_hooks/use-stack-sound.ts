@@ -1,6 +1,7 @@
 "use client";
 
-import { panFor, playSpec, set, unlock } from "@foleyjs/core";
+import { panFor, playSpec, unlock } from "@foleyjs/core";
+import { sound } from "@/lib/feedback/sound";
 import type { PlayHandle, Spec } from "@foleyjs/core";
 import { useCallback, useEffect, useRef } from "react";
 
@@ -74,15 +75,15 @@ export function useStackSound() {
   const activeTone = useRef<PlayHandle | undefined>(undefined);
 
   useEffect(() => {
-    set({
-      volume: 0.36,
-      space: 0.07,
-      theme: "soft",
-      localize: 0.12,
-    });
+    sound.initialize();
 
     const enableAudio = () => {
-      unlock();
+      if (!sound.getSnapshot()) return;
+      try {
+        unlock();
+      } catch {
+        // Audio may be unavailable; interactions must still work.
+      }
     };
 
     window.addEventListener("pointerdown", enableAudio, { once: true });
@@ -103,17 +104,22 @@ export function useStackSound() {
       interaction: StackSoundInteraction,
     ) => {
       activeTone.current?.stop();
+      if (!sound.getSnapshot()) return;
 
-      unlock();
+      try {
+        unlock();
+        const profile = createSoundProfile(name, index);
 
-      const profile = createSoundProfile(name, index);
-
-      activeTone.current = playSpec(profile.spec, {
-        id: `stack-${interaction}-${name}`,
-        pitch: profile.pitch,
-        volume: interaction === "press" ? 0.62 : 0.68,
-        pan: panFor(element),
-      });
+        activeTone.current = playSpec(profile.spec, {
+          id: `stack-${interaction}-${name}`,
+          pitch: profile.pitch,
+          volume: interaction === "press" ? 0.48 : 0.28,
+          pan: panFor(element),
+        });
+      } catch {
+        // Match shared click feedback when the audio engine is unavailable.
+        activeTone.current = undefined;
+      }
     },
     [],
   );

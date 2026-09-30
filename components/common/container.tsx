@@ -19,5 +19,3 @@ export function Container({ children, className, ...props }: ContainerProps) {
     </div>
   );
 }
-
-export default Container;

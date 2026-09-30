@@ -8,7 +8,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-import { useStackSound } from "./use-stack-sound";
+import { useStackSound } from "../_hooks/use-stack-sound";
 
 export function Stack() {
   const playStackSound = useStackSound();
@@ -22,6 +22,8 @@ export function Stack() {
             <Tooltip key={item.name}>
               <TooltipTrigger
                 aria-label={item.name}
+                data-feedback="selection"
+                data-feedback-sound="off"
                 className="inline-flex size-9 sm:size-10 items-center justify-center rounded-lg bg-transparent transition-transform duration-200 ease-out hover:scale-115 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-foreground"
                 onPointerEnter={(event) => {
                   if (event.pointerType !== "mouse") {
@@ -35,11 +37,7 @@ export function Stack() {
                     "hover",
                   );
                 }}
-                onPointerDown={(event) => {
-                  if (event.pointerType !== "mouse") {
-                    return;
-                  }
-
+                onClick={(event) => {
                   playStackSound(
                     item.name,
                     index,
@@ -60,5 +58,3 @@ export function Stack() {
     </Section>
   );
 }
-
-export default Stack;

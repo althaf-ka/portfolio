@@ -19,7 +19,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { githubConfig } from "@/config/github";
 
-import { useGitHubContributions } from "./use-github-contributions";
+import { useGitHubContributions } from "../_hooks/use-github-contributions";
 
 function ContributionCalendar({ data }: { data: Activity[] }) {
   return (
@@ -109,5 +109,3 @@ export function GitHubActivity() {
     </Section>
   );
 }
-
-export default GitHubActivity;

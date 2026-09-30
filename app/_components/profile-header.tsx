@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { AnimatedTitle } from "@/app/_components/animated-title";
-import { ProfileBio } from "@/app/_components/profile-bio";
+import { AnimatedTitle } from "./animated-title";
+import { ProfileBio } from "./profile-bio";
 import { profileConfig } from "@/config/profile";
 
 export function ProfileHeader() {
@@ -43,5 +43,3 @@ export function ProfileHeader() {
     </div>
   );
 }
-
-export default ProfileHeader;

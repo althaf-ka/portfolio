@@ -676,6 +676,7 @@ export const CalendarHeatmapBlock = ({
       ref={ref}
       data-slot="calendar-heatmap-block"
       role={onCellClick ? "button" : "img"}
+      data-feedback-keyboard={onCellClick ? "true" : undefined}
       tabIndex={onCellClick ? 0 : -1}
       aria-label={ariaLabel}
       className={cn(
@@ -703,7 +704,7 @@ export const CalendarHeatmapBlock = ({
         onClick?.(event);
       }}
       onKeyDown={(event) => {
-        if (onCellClick && (event.key === "Enter" || event.key === " ")) {
+        if (onCellClick && !event.repeat && (event.key === "Enter" || event.key === " ")) {
           event.preventDefault();
           onCellClick(activity);
         }

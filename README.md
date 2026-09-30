@@ -20,6 +20,65 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## File organization
+
+- `app/_components/` contains homepage-specific components.
+- `app/_hooks/` contains homepage-specific hooks.
+- Other routes can have their own `_components/` and `_hooks/` folders when needed.
+- `components/ui/` contains UI primitives, and `components/common/` contains general site components.
+- `components/projects/` contains project components shared by the homepage and `/projects`.
+- Root `hooks/` contains shared hooks such as `use-feedback.ts`.
+- `lib/` contains supporting functions, and `config/` contains site data and configuration.
+
+Keep Next.js special files such as `opengraph-image.tsx`, `twitter-image.tsx`,
+`robots.ts`, and `sitemap.ts` in their framework-defined locations under `app/`.
+Create route-specific folders when there are files to put in them.
+
+## Interaction feedback
+
+`InteractionFeedback` in the root layout chooses Foley sounds and
+`web-haptics` pulses by control type. Links get a quiet tick and selection pulse,
+buttons get a soft tap and light pulse, toggles get a switch sound and selection
+pulse, and radio buttons and tabs get a quiet selection tick. Native
+keyboard activation works through the same click listener. Disabled controls
+and programmatic clicks are ignored. Physical feedback depends on the device.
+
+The sound toggle persists its preference and mutes Foley globally, including
+the stack tones. Sound stays on by default. Stack clicks keep their custom sound
+and get a selection pulse. Stack hover tones are quieter than click tones.
+
+- Use `data-feedback="off"` to opt a control or subtree out of automatic feedback.
+- Use `data-feedback-sound="off"` to keep only the automatic haptic.
+- Use `data-feedback="press"`, `"navigation"`, `"toggle"`, or `"selection"`
+  to override the control's automatic preset.
+- Use `data-feedback="on"` for a custom clickable element. Prefer native buttons
+  and links for keyboard accessibility.
+- For custom controls that directly activate on Enter/Space keydown, use
+  `data-feedback-keyboard="true"`. Do not add it to native controls or handlers
+  that also dispatch a click, which already receive click feedback.
+
+Automatic feedback runs in capture phase, including when a handler stops
+propagation. Controls that need feedback after a state change should opt out
+and call the hook in their handler, as the sound toggle does. This lets muting
+take effect before playback. Custom keyboard handlers should ignore key repeats.
+
+For custom outcomes, call `useFeedback` from a client component:
+
+```tsx
+const feedback = useFeedback(); // import from "@/hooks/use-feedback"
+
+// Mark the control data-feedback="off" to avoid the automatic click feedback.
+feedback({ preset: "success" }); // Only after the action succeeds.
+// Use preset: "error" when the action fails.
+```
+
+The `sound` and `haptic` options override the preset and accept `false` to disable
+that channel. Presets and their volumes live in `lib/feedback/presets.ts`.
+Success and error feedback are explicit outcomes, never inferred from clicks.
+Haptics use the
+[web-haptics React hook](https://github.com/lochie/web-haptics) with debug audio
+disabled. Sounds use the installed `@foleyjs/core` engine.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
