@@ -79,6 +79,39 @@ Haptics use the
 [web-haptics React hook](https://github.com/lochie/web-haptics) with debug audio
 disabled. Sounds use the installed `@foleyjs/core` engine.
 
+## Open source contributions
+
+The homepage automatically discovers public merged pull requests authored by the
+username in `config/github.ts`, excluding repositories owned by that account.
+New merged contributions appear on the next successful build and deployment;
+there is no PR selection list to maintain.
+
+`config/open-source.ts` also has `excludedRepositories` for contributions you do
+not want to feature, such as casual fixes in a friend's project. The exclusions
+apply to both discovery and fallback data. Other repositories remain automatic.
+
+`lib/github/pull-requests.ts` searches GitHub during `pnpm build`, validates the
+response, and displays the latest three contributions by merge date through a
+Server Component. `config/open-source.ts` controls the display limit and holds
+an emergency fallback snapshot. That snapshot is used only when GitHub fails,
+times out, returns invalid data, or reports incomplete search results. A successful
+empty result renders no section. Builds do not rewrite the snapshot, so fallback
+data can be older than the last successful deployment.
+
+Discovery has a fifteen-second deadline. It paginates results in batches of 100
+before sorting by merge date, since GitHub's search ordering is based on updates.
+GitHub search caps results at 1,000; exceeding that cap uses the fallback and logs
+a warning rather than claiming an incomplete result is the latest contribution.
+
+Public PRs work without authentication. Optionally set `GITHUB_TOKEN` as a build
+secret in Cloudflare Pages or in your ignored `.env.local` file to increase the
+API allowance. Use a token with only the access needed to search public PRs.
+Never prefix it with `NEXT_PUBLIC_`. The fetching module is server-only.
+
+The section is included in the exported HTML; visitors do not call GitHub's API
+for these PRs. Metadata refreshes on the next build and deployment. No Pages
+Functions, Next.js server, or changes to the `out/` deployment settings are needed.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -87,7 +87,7 @@ export function GitHubActivity() {
 
   return (
     <Section
-      className="pt-0"
+      className="pt-0 sm:pt-0"
       id="github-activity"
       aria-label={`GitHub activity for ${githubConfig.username}`}
       title="GitHub Activity"
