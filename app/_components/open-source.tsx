@@ -17,7 +17,7 @@ export async function OpenSource() {
   if (pullRequests.length === 0) return null;
 
   return (
-    <Section id="open-source" title="Open source contributions" className="pt-0 sm:pt-0">
+    <Section id="open-source" title="Open source contributions">
       <ul className="divide-y divide-border">
         {pullRequests.map((pullRequest) => (
           <li key={pullRequest.url} className="group/row">

@@ -13,7 +13,7 @@ export function Section({
   ...props
 }: SectionProps) {
   return (
-    <section className={cn("py-8 sm:py-10", className)} {...props}>
+    <section className={cn("pt-8 sm:pt-10", className)} {...props}>
       {title && (
         <h2 className="mb-3.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           {title}
