@@ -8,10 +8,6 @@ export const navbar_config = [
     href: "/projects",
   },
   {
-    title: "Blog",
-    href: "/blog",
-  },
-  {
     title: "Resume",
     href: "/resume",
   },

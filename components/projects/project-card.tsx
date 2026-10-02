@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRightIcon, CodeIcon, GithubLogoIcon } from "@phosphor-icons/react";
+import { NeonIcon, Stripe } from "@dev.icons/react";
 import type { Project } from "@/config/projects";
 import { STACK } from "@/config/stack";
 import {
@@ -16,9 +17,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 const technologyIcons = new Map<string, (typeof STACK)[number]["icon"]>(
   STACK.map(({ name, icon }) => [name, icon]),
 );
+technologyIcons.set("React Native", technologyIcons.get("React")!);
+technologyIcons.set("Stripe", Stripe);
+technologyIcons.set("Neon", NeonIcon);
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { live, github } = project.links;
+  const { live, github, screenshots } = project.links;
+  const previewLink = live ?? screenshots;
 
   return (
     <article aria-labelledby={`${project.slug}-title`}>
@@ -35,7 +40,7 @@ export function ProjectCard({ project }: { project: Project }) {
             {project.technologies.map((technology) => {
               const Icon = technologyIcons.get(technology) ?? CodeIcon;
               return (
-                <li key={technology} className="flex size-4.5 items-center justify-center opacity-65 grayscale transition-opacity duration-150 hover:opacity-100 motion-reduce:transition-none">
+                <li key={technology} title={technology} className="flex size-4.5 shrink-0 items-center justify-center opacity-65 grayscale transition-opacity duration-150 hover:opacity-100 motion-reduce:transition-none">
                   <Icon aria-hidden="true" className="size-4.5" />
                   <span className="sr-only">{technology}</span>
                 </li>
@@ -43,16 +48,16 @@ export function ProjectCard({ project }: { project: Project }) {
             })}
           </ul>
           <div className="flex shrink-0 items-center gap-1">
-            {live && (
+            {previewLink && (
               <a
-                className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-                href={live}
+                className="group/project-link inline-flex min-h-9 items-center gap-0.5 text-xs font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                href={previewLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${project.title} (opens in a new tab)`}
+                aria-label={`View ${project.title}${live ? "" : " screenshots"} (opens in a new tab)`}
               >
-                View project
-                <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
+                {live ? "View project" : "View screenshots"}
+                <ArrowUpRightIcon aria-hidden="true" className="size-3.5 transition-transform duration-150 ease-out motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover/project-link:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover/project-link:-translate-y-0.5" />
               </a>
             )}
             {github && (

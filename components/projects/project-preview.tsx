@@ -3,6 +3,21 @@ import { cn } from "@/lib/utils";
 import type { Project } from "@/config/projects";
 
 const previewStyles = {
+  blog: {
+    background: "from-orange-100 via-rose-400 to-rose-950",
+    accent: "text-rose-700",
+    label: "Writing / Discovery",
+  },
+  payments: {
+    background: "from-cyan-100 via-teal-400 to-teal-950",
+    accent: "text-teal-700",
+    label: "Payments / Business finance",
+  },
+  events: {
+    background: "from-fuchsia-100 via-purple-400 to-purple-950",
+    accent: "text-purple-700",
+    label: "Events / Booking",
+  },
   brand: {
     background: "from-violet-100 via-violet-400 to-violet-950",
     accent: "text-violet-600",
@@ -50,7 +65,7 @@ export function ProjectPreview({ variant, title, screenshot }: {
       </span>
       <div
         data-project-screen
-        className="absolute top-[max(28%,3.5rem)] left-[12%] h-[110%] w-[96%] overflow-hidden border-4 border-white/40 bg-background bg-clip-padding shadow-2xl shadow-black/25 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover/project:-translate-y-1.5"
+        className="absolute top-[max(16%,2.75rem)] left-[4%] aspect-[16/10] w-[108%] overflow-hidden border-4 border-white/40 bg-background bg-clip-padding shadow-2xl shadow-black/25 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover/project:-translate-y-1.5"
       >
         {screenshot ? (
           <Image
@@ -58,7 +73,7 @@ export function ProjectPreview({ variant, title, screenshot }: {
             alt={screenshot.alt}
             fill
             sizes="(max-width: 639px) 92vw, 350px"
-            className="object-cover object-top"
+            className="object-contain object-top"
           />
         ) : (
           <div className="flex h-[65%] flex-col items-center justify-center gap-2 bg-muted px-6 text-center">
@@ -74,8 +89,12 @@ export function ProjectPreview({ variant, title, screenshot }: {
           <CommerceAccent />
         ) : variant === "feedback" ? (
           <FeedbackAccent />
-        ) : (
+        ) : variant === "recovery" ? (
           <RecoveryAccent />
+        ) : (
+          <div className="absolute right-0 bottom-0 border border-border bg-background px-2.5 py-2 text-foreground shadow-sm">
+            <span className="font-mono text-[9px]">{style.label}</span>
+          </div>
         )}
       </div>
     </div>

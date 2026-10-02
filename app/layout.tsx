@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Container } from "@/components/common/container";
 import { Navbar } from "@/components/common/navbar";
+import { Footer } from "@/components/common/footer";
 import { InteractionFeedback } from "@/components/common/interaction-feedback";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/config/site";
 
@@ -60,9 +61,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <InteractionFeedback />
         <TooltipProvider>
-          <Container>
+          <Container className="flex flex-col pb-0">
             <Navbar />
             <main className="flex-1">{children}</main>
+            <Footer />
           </Container>
         </TooltipProvider>
       </body>

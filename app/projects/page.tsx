@@ -3,7 +3,7 @@ import { ProjectGrid } from "@/components/projects/project-grid";
 import { PROJECTS } from "@/config/projects";
 
 const description =
-  "Selected product, commerce, full-stack, and developer infrastructure projects built by Althaf K.A.";
+  "AI products, commerce platforms, mobile finance apps, and full-stack projects built by Althaf K.A.";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -51,8 +51,8 @@ export default function ProjectsPage() {
         </p>
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Projects</h1>
         <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
-          Products and systems I have built across AI, commerce, full-stack web development,
-          and cloud infrastructure.
+          I build web and mobile products with authentication, payments, and business workflows.
+          Explore the apps, source code, and implementation details below.
         </p>
       </header>
       <section aria-label="All projects" className="pb-10">

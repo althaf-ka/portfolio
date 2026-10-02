@@ -10,7 +10,7 @@ export function ProfileHeader() {
       {/* Banner Section */}
       <div className="relative w-auto h-40 sm:h-48 md:h-56 -mx-4 overflow-hidden border-b border-border/40">
         <Image
-          src="/assets/banner.png"
+          src="/assets/banner.webp"
           alt="Profile Banner"
           fill
           priority
@@ -22,10 +22,7 @@ export function ProfileHeader() {
       <div className="relative">
         <div className="absolute -top-12 sm:-top-16 md:-top-20">
           <Avatar className="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 border-4 border-background bg-background">
-            <AvatarImage
-              src="https://github.com/shadcn.png"
-              alt={profileConfig.name}
-            />
+            <AvatarImage src="/assets/profile.webp" alt={profileConfig.name} />
             <AvatarFallback className="text-2xl font-semibold">
               AK
             </AvatarFallback>
