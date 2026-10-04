@@ -6,13 +6,9 @@ import {
   CloudflareIcon,
   CloudflareWorkersIcon,
   DockerIcon,
-  DrizzleOrm,
-  ExpoIcon,
-  Express,
   FirebaseIcon,
   GitIcon,
   GithubActions,
-  GithubIcon,
   Hono,
   Javascript,
   McpIcon,
@@ -24,7 +20,6 @@ import {
   Php,
   Pnpm,
   Postgresql,
-  Prisma,
   RedisIcon,
   TailwindIcon,
   Tauri,
@@ -36,7 +31,50 @@ import {
   Webhooks,
   _React as ReactIcon,
 } from "@dev.icons/react";
-import { LinuxTux } from "@dev.icons/react/mono";
+import type { Icon, IconProps } from "@dev.icons/react";
+import {
+  DrizzleOrm,
+  ExpoIcon,
+  Express,
+  GithubIcon,
+  LinuxTux,
+  Prisma,
+} from "@dev.icons/react/mono";
+import { createElement, forwardRef } from "react";
+
+import { cn } from "@/lib/utils";
+
+// Keep multicolor logos intact while adapting their dark details to the theme.
+// Define wrappers once so every section sharing STACK gets the same correction.
+function withThemeClasses(IconComponent: Icon, themeClasses: string): Icon {
+  const ThemedIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =>
+    createElement(IconComponent, {
+      ...props,
+      ref,
+      className: cn(themeClasses, props.className),
+    }),
+  );
+  ThemedIcon.displayName = `Themed${IconComponent.displayName ?? "Icon"}`;
+  return ThemedIcon;
+}
+
+const ThemedNextjsIcon = withThemeClasses(NextjsIcon, "dark:invert");
+const ThemedAstroIcon = withThemeClasses(
+  AstroIcon,
+  "dark:[&_path[fill='#000']]:fill-current",
+);
+const ThemedTurborepoIcon = withThemeClasses(
+  TurborepoIcon,
+  "dark:[&_path[fill='#000']]:fill-current",
+);
+const ThemedPnpm = withThemeClasses(
+  Pnpm,
+  "dark:[&_path[fill='#4E4E4E']]:fill-current",
+);
+const ThemedWebhooks = withThemeClasses(
+  Webhooks,
+  "dark:[&_path[fill='#4B4B4B']]:fill-current dark:[&_path[fill='#4A4A4A']]:fill-current",
+);
 
 export const STACK = [
   // Core Languages & Frontend
@@ -54,11 +92,11 @@ export const STACK = [
   },
   {
     name: "Next.js",
-    icon: NextjsIcon,
+    icon: ThemedNextjsIcon,
   },
   {
     name: "Astro",
-    icon: AstroIcon,
+    icon: ThemedAstroIcon,
   },
   {
     name: "Tailwind CSS",
@@ -184,15 +222,15 @@ export const STACK = [
   },
   {
     name: "Turborepo",
-    icon: TurborepoIcon,
+    icon: ThemedTurborepoIcon,
   },
   {
     name: "pnpm",
-    icon: Pnpm,
+    icon: ThemedPnpm,
   },
   {
     name: "Webhooks",
-    icon: Webhooks,
+    icon: ThemedWebhooks,
   },
   {
     name: "Model Context Protocol",

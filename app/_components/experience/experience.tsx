@@ -26,10 +26,10 @@ export function Experience() {
           return (
             <AccordionItem key={experience.id} value={experience.id}>
               <AccordionTrigger
-                className="cursor-pointer items-center gap-3 py-3.5 hover:no-underline"
+                className="cursor-pointer items-center gap-2.5 py-2.5 hover:no-underline sm:gap-3 sm:py-3.5"
                 data-feedback="toggle"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center border bg-muted/40">
+                <span className="flex size-8 shrink-0 items-center justify-center border bg-muted/40 sm:size-9">
                   <Icon
                     className={cn(
                       "size-5",
@@ -41,8 +41,8 @@ export function Experience() {
                     aria-hidden="true"
                   />
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                  <span className="flex min-w-0 flex-col gap-1">
+                <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <span className="flex min-w-0 flex-col gap-0.5 sm:gap-1">
                     <span className="text-sm leading-5 font-medium">
                       {experience.title}
                     </span>
@@ -50,14 +50,16 @@ export function Experience() {
                       {experience.organization}
                     </span>
                   </span>
-                  <span className="flex shrink-0 flex-col gap-1 text-xs font-normal text-muted-foreground sm:items-end">
-                    <span>
+                  <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-normal text-muted-foreground sm:shrink-0 sm:flex-col sm:items-end sm:gap-1">
+                    <span className="whitespace-nowrap">
                       <time dateTime={experience.startDate}>
                         {experience.startLabel}
                       </time>
                       {experience.endLabel && ` – ${experience.endLabel}`}
                     </span>
-                    <span>{experience.location}</span>
+                    <span>
+                      {experience.location}
+                    </span>
                   </span>
                 </span>
               </AccordionTrigger>

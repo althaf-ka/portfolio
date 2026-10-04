@@ -10,10 +10,10 @@ export default function Home() {
     <>
       <ProfileHeader />
       <Experience />
-      <Stack />
       <Projects />
       <GitHubActivity />
       <OpenSource />
+      <Stack />
     </>
   );
 }

@@ -15,7 +15,7 @@ export function Stack() {
 
   return (
     <Section id="stack" title="Tech Stack">
-      <div className="flex flex-wrap gap-1.5 sm:gap-2 items-center">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(2.25rem,1fr))] items-center gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
         {STACK.map((item, index) => {
           const Icon = item.icon;
           return (
@@ -24,7 +24,7 @@ export function Stack() {
                 aria-label={item.name}
                 data-feedback="selection"
                 data-feedback-sound="off"
-                className="inline-flex size-9 sm:size-10 items-center justify-center rounded-lg bg-transparent transition-transform duration-200 ease-out hover:scale-115 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-foreground"
+                className="inline-flex h-9 w-full sm:size-10 items-center justify-center rounded-lg bg-transparent transition-transform duration-200 ease-out hover:scale-115 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-foreground"
                 onPointerEnter={(event) => {
                   if (event.pointerType !== "mouse") {
                     return;

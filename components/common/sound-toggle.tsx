@@ -7,6 +7,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { sound } from "@/lib/feedback/sound";
 import { useFeedback } from "@/hooks/use-feedback";
+import { Button } from "@/components/ui/button";
 
 export function SoundToggle({ className = "" }: { className?: string }) {
   const feedback = useFeedback();
@@ -15,24 +16,28 @@ export function SoundToggle({ className = "" }: { className?: string }) {
     sound.getSnapshot,
     sound.getServerSnapshot
   );
+  const label = isEnabled ? "Mute sound" : "Unmute sound";
 
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size="icon"
       onClick={() => {
         sound.toggle();
         feedback({ preset: "toggle" });
       }}
       data-feedback="off"
       aria-pressed={isEnabled}
-      aria-label={isEnabled ? "Mute sound" : "Unmute sound"}
-      className={`text-muted-foreground hover:text-foreground transition-colors ${className}`}
+      aria-label={label}
+      title={label}
+      className={className}
     >
       {isEnabled ? (
-        <SpeakerHighIcon size={18} weight="regular" />
+        <SpeakerHighIcon weight="regular" />
       ) : (
-        <SpeakerSlashIcon size={18} weight="regular" />
+        <SpeakerSlashIcon weight="regular" />
       )}
-    </button>
+    </Button>
   );
 }
