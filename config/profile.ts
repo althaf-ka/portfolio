@@ -13,23 +13,23 @@ export const profileConfig = {
   socials: [
     {
       name: "GitHub",
-      url: "https://github.com/althafka",
+      url: "https://github.com/althaf-ka",
       icon: "github",
     },
     {
       name: "X",
-      url: "https://twitter.com/althafka",
+      url: "https://x.com/the_althaf",
       icon: "x",
     },
     {
       name: "LinkedIn",
-      url: "https://linkedin.com/in/althafka",
+      url: "https://www.linkedin.com/in/althaf-k-a-073222270",
       icon: "linkedin",
     },
-    {
-      name: "Telegram",
-      url: "https://t.me/althafka",
-      icon: "telegram",
-    },
+    // {
+    //   name: "Telegram",
+    //   url: "https://t.me/althafka",
+    //   icon: "telegram",
+    // },
   ],
 };
