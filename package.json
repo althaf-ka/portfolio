@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "SITE_URL=https://althafka.pages.dev next build",
+    "preview:pages": "pnpm build:pages && wrangler pages dev out",
+    "deploy:pages": "pnpm build:pages && wrangler pages deploy out --project-name althafka",
     "start": "next start",
     "lint": "eslint"
   },
@@ -36,6 +39,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.3.5",
     "tailwindcss": "^4.3.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.147.0"
   }
 }

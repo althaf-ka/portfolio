@@ -123,6 +123,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Cloudflare Pages
 
+The production URL is `https://althafka.pages.dev`, owned by the Cloudflare Pages
+project `althafka`.
+
+To deploy from this checkout:
+
+```bash
+pnpm exec wrangler login
+pnpm deploy:pages
+```
+
+`deploy:pages` builds with `SITE_URL=https://althafka.pages.dev` and uploads `out/`
+to the `althafka` Pages project. Run it from the project's production branch to
+update the live site. Other branches produce preview deployments.
+Use `pnpm preview:pages` to build and preview locally before uploading.
+
 This project uses Next.js static export. Run `pnpm build` to generate the site in `out/`.
 
 Use these Cloudflare Pages build settings:
@@ -130,6 +145,7 @@ Use these Cloudflare Pages build settings:
 - Framework preset: Next.js (Static HTML Export)
 - Build command: `pnpm build`
 - Build output directory: `out`
+- Build environment variable: `SITE_URL=https://althafka.pages.dev`
 
 Cloudflare Pages supplies `CF_PAGES_PROJECT_NAME` automatically, so canonical URLs, the
 sitemap, and social metadata use the stable `*.pages.dev` project URL before a custom
