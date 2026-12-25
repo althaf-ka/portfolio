@@ -18,6 +18,11 @@ const previewStyles = {
     accent: "text-purple-700",
     label: "Events / Booking",
   },
+  networking: {
+    background: "from-lime-100 via-green-400 to-green-950",
+    accent: "text-green-700",
+    label: "Networking / Events",
+  },
   brand: {
     background: "from-violet-100 via-violet-400 to-violet-950",
     accent: "text-violet-600",

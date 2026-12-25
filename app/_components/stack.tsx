@@ -24,7 +24,7 @@ export function Stack() {
                 aria-label={item.name}
                 data-feedback="selection"
                 data-feedback-sound="off"
-                className="inline-flex h-9 w-full sm:size-10 items-center justify-center rounded-lg bg-transparent transition-transform duration-200 ease-out hover:scale-115 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-foreground"
+                className="inline-flex h-9 w-full sm:size-10 items-center justify-center bg-transparent transition-transform duration-200 ease-out hover:scale-115 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-foreground"
                 onPointerEnter={(event) => {
                   if (event.pointerType !== "mouse") {
                     return;

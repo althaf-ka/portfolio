@@ -5,12 +5,12 @@ import { useCallback } from "react";
 import { useWebHaptics } from "web-haptics/react";
 import { sound } from "@/lib/feedback/sound";
 import { feedbackPresets, type FeedbackKind } from "@/lib/feedback/presets";
-import type { defaultPatterns } from "web-haptics";
+import type { HapticInput } from "web-haptics";
 
 interface FeedbackOptions {
   preset?: FeedbackKind;
   sound?: CueName | false;
-  haptic?: keyof typeof defaultPatterns | false;
+  haptic?: HapticInput | false;
 }
 
 /** Call from a user gesture. Use data-feedback="off" to avoid automatic feedback. */

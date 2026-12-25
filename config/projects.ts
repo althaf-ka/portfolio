@@ -6,7 +6,7 @@ export type Project = {
   category: string;
   status?: string;
   technologies: string[];
-  preview: "brand" | "commerce" | "feedback" | "recovery" | "blog" | "payments" | "events";
+  preview: "brand" | "commerce" | "feedback" | "recovery" | "blog" | "payments" | "events" | "networking";
   // Use a real capture from public, e.g. /assets/projects/quicklogo.webp.
   screenshot?: { src: string; alt: string };
   links: {
@@ -85,6 +85,21 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/althaf-ka/commerce-ops-recovery-mcp",
     },
     featured: true,
+  },
+  {
+    slug: "bump",
+    title: "Bump: Event Networking Passport",
+    description:
+      "A mobile-first networking passport for in-person events. Attendees scan each other's QR codes, approve connections, and collect stamps matched to their interests and goals.",
+    category: "Hackathon project",
+    technologies: ["TypeScript", "React", "Hono", "Neon", "Cloudflare Workers"],
+    preview: "networking",
+    screenshot: { src: "/assets/projects/bump.webp", alt: "Bump event networking app sign-in screen" },
+    links: {
+      live: "https://app.getbump.workers.dev/",
+      github: "https://github.com/althaf-ka/bump",
+    },
+    featured: false,
   },
   {
     slug: "myblog",

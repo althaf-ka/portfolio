@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { PROJECTS } from "@/config/projects";
+import { SOCIAL_IMAGE } from "@/config/site";
 
 const description =
   "AI products, commerce platforms, mobile finance apps, and full-stack projects built by Althaf K.A.";
@@ -17,28 +18,14 @@ export const metadata: Metadata = {
     url: "/projects",
     siteName: "Althaf K.A",
     locale: "en_US",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Althaf K.A — Full-Stack and Product Engineer",
-      },
-    ],
+    images: [SOCIAL_IMAGE],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Projects | Althaf K.A",
     description,
-    images: [
-      {
-        url: "/twitter-image",
-        width: 1200,
-        height: 630,
-        alt: "Althaf K.A — Full-Stack and Product Engineer",
-      },
-    ],
+    images: [SOCIAL_IMAGE],
   },
 };
 

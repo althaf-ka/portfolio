@@ -9,7 +9,7 @@ export const profileConfig = {
   ],
   location: "Kerala, India",
   email: "althafkadev@gmail.com",
-  bio: "Building exceptional digital products, exploring new technologies, and always learning.",
+  bio: "I build full-stack applications and AI-powered products, with a focus on practical solutions, reliable systems, and thoughtful user experiences.",
   socials: [
     {
       name: "GitHub",

@@ -18,15 +18,15 @@ export async function OpenSource() {
 
   return (
     <Section id="open-source" title="Open source contributions">
-      <ul className="divide-y divide-border">
+      <ul className="-mt-1.5 divide-y divide-border">
         {pullRequests.map((pullRequest) => (
-          <li key={pullRequest.url} className="group/row">
+          <li key={pullRequest.url}>
             <a
               href={pullRequest.url}
               target="_blank"
               rel="noopener noreferrer"
               data-feedback="navigation"
-              className="group flex items-center gap-3 rounded-sm py-3.5 transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring group-first/row:pt-0 group-last/row:pb-0 motion-reduce:transition-none"
+              className="group flex items-center gap-3 px-2 py-2.5 transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none"
             >
               <GitMergeIcon
                 className="size-4 shrink-0 text-merged"

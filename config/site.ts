@@ -31,6 +31,15 @@ export const SITE_NAME = "Althaf K.A";
 export const SITE_TITLE = "Althaf K.A | Full-Stack and Product Engineer";
 export const SITE_URL = resolveSiteUrl();
 
+// Pages that define their own openGraph or twitter metadata must pass this explicitly.
+export const SOCIAL_IMAGE = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Althaf K.A — Full-Stack and Product Engineer",
+};
+
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();
 }

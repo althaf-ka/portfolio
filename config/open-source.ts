@@ -7,7 +7,7 @@ export interface SavedMergedPullRequest {
 
 export const openSourceConfig = {
   displayLimit: 3,
-  excludedRepositories: ["madhavbiju/ParkTrack"],
+  excludedRepositories: ["madhavbiju/ParkTrack", "JetBrains/swot"],
 } as const;
 
 // Used only when GitHub discovery fails. This list does not control live results.

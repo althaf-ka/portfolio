@@ -7,7 +7,7 @@ import { Container } from "@/components/common/container";
 import { Navbar } from "@/components/common/navbar";
 import { Footer } from "@/components/common/footer";
 import { InteractionFeedback } from "@/components/common/interaction-feedback";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/config/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_IMAGE } from "@/config/site";
 import { themeScript } from "@/lib/theme";
 
 const geistSans = Geist({
@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: SITE_NAME,
     locale: "en_US",
+    images: [SOCIAL_IMAGE],
     type: "website",
   },
   twitter: {
@@ -46,6 +47,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description:
       "Selected web applications, AI products, and cloud infrastructure built by Althaf K.A.",
+    images: [SOCIAL_IMAGE],
   },
 };
 

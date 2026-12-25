@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRightIcon, DownloadSimpleIcon, FilePdfIcon } from "@phosphor-icons/react/dist/ssr";
 import { buttonVariants } from "@/components/ui/button";
 import { ResumePreview } from "@/components/resume-preview";
+import { SOCIAL_IMAGE } from "@/config/site";
 
 const resumeUrl = "/assets/resume.pdf";
 const description = "View and download Althaf K.A's resume.";
@@ -14,7 +15,16 @@ export const metadata: Metadata = {
     title: "Resume | Althaf K.A",
     description,
     url: "/resume",
+    siteName: "Althaf K.A",
+    locale: "en_US",
+    images: [SOCIAL_IMAGE],
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Resume | Althaf K.A",
+    description,
+    images: [SOCIAL_IMAGE],
   },
 };
 

@@ -1,14 +1,11 @@
 import { ImageResponse } from "next/og";
+import { SOCIAL_IMAGE } from "@/config/site";
 
 export const dynamic = "force-static";
-export const alt = "Althaf K.A — Full-Stack and Product Engineer";
-export const size = {
-  width: 1200,
-  height: 630,
-};
-export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+// A route handler, not opengraph-image.tsx: that exports a file without an
+// extension, which Cloudflare Pages serves as application/octet-stream.
+export function GET() {
   return new ImageResponse(
     <div
       style={{
@@ -85,6 +82,6 @@ export default function OpenGraphImage() {
         <span>Kerala, India</span>
       </div>
     </div>,
-    size
+    { width: SOCIAL_IMAGE.width, height: SOCIAL_IMAGE.height }
   );
 }
