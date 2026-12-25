@@ -1,7 +1,7 @@
 export const profileConfig = {
   name: "Althaf K.A",
   titles: [
-    "Full-Stack Engineer",
+    "Full Stack & Applied AI Engineer",
     "Product Engineer",
     "AI Product Engineer",
     "Cross-Platform App Developer",

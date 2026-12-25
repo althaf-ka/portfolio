@@ -2,6 +2,7 @@ export type Experience = {
   id: string;
   title: string;
   organization: string;
+  url?: string;
   location: string;
   startDate: string;
   startLabel: string;
@@ -12,13 +13,28 @@ export type Experience = {
 
 export const EXPERIENCES: Experience[] = [
   {
+    id: "skeval",
+    title: "Full Stack & Applied AI Engineer",
+    organization: "Skeval · Full-time",
+    url: "https://skeval.com/",
+    location: "Remote",
+    startDate: "2026-10",
+    startLabel: "Oct 2026",
+    endLabel: "Present",
+    highlights: [
+      "Build and maintain features across an online assessment platform, from interface to database.",
+      "Develop AI-powered features and document processing workflows.",
+      "Improve backend integrations, data validation, and application reliability.",
+    ],
+    technologies: ["Java", "Spring MVC", "JavaScript", "AngularJS", "MySQL", "Redis"],
+  },
+  {
     id: "freelance",
     title: "Freelance Full Stack Engineer",
     organization: "Self-employed",
     location: "Remote",
     startDate: "2023-09",
     startLabel: "Sep 2023",
-    endLabel: "Present",
     highlights: [
       "Build web applications for direct clients and agencies, translating business requirements into working software.",
       "Develop responsive interfaces, backend APIs, and databases for customer-facing applications and internal tools.",

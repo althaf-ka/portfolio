@@ -1,4 +1,7 @@
+import type { ComponentType } from "react";
+import type { IconProps } from "@phosphor-icons/react";
 import {
+  ArrowUpRightIcon,
   BriefcaseIcon,
   GithubLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -13,15 +16,19 @@ import {
 import { EXPERIENCES } from "@/config/experience";
 import { cn } from "@/lib/utils";
 import { ExperienceTechnologies } from "./experience-technologies";
+import { SkevalIcon } from "./skeval-icon";
 
-const experienceIcons = [BriefcaseIcon, GithubLogoIcon];
+const experienceIcons: Record<string, ComponentType<IconProps>> = {
+  skeval: SkevalIcon,
+  "open-source": GithubLogoIcon,
+};
 
 export function Experience() {
   return (
     <Section id="experience" title="Experience">
       <Accordion>
-        {EXPERIENCES.map((experience, index) => {
-          const Icon = experienceIcons[index] ?? BriefcaseIcon;
+        {EXPERIENCES.map((experience) => {
+          const Icon = experienceIcons[experience.id] ?? BriefcaseIcon;
 
           return (
             <AccordionItem key={experience.id} value={experience.id}>
@@ -35,7 +42,7 @@ export function Experience() {
                       "size-5",
                       experience.id === "open-source"
                         ? "text-merged"
-                        : "text-primary-foreground",
+                        : "text-lime-700 dark:text-primary",
                     )}
                     weight="duotone"
                     aria-hidden="true"
@@ -71,12 +78,24 @@ export function Experience() {
                     </li>
                   ))}
                 </ul>
-                {experience.technologies.length > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-x-2">
                   <ExperienceTechnologies
                     title={experience.title}
                     technologies={experience.technologies}
                   />
-                )}
+                  {experience.url && (
+                    <a
+                      href={experience.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-auto inline-flex min-h-9 items-center gap-0.5 font-medium no-underline! hover:underline! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      {new URL(experience.url).hostname}
+                      <span className="sr-only">(opens in a new tab)</span>
+                      <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
+                    </a>
+                  )}
+                </div>
               </AccordionContent>
             </AccordionItem>
           );

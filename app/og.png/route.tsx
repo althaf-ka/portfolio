@@ -53,7 +53,7 @@ export function GET() {
             maxWidth: 920,
           }}
         >
-          Full-Stack &amp; Product Engineer
+          Full Stack &amp; Applied AI Engineer
         </div>
         <div
           style={{

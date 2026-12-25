@@ -27,12 +27,33 @@ export const PROJECTS: Project[] = [
       "An AI-powered product for generating, refining, editing, and organizing logos and reusable brand assets.",
     category: "Personal product",
     status: "In development",
-    technologies: ["TypeScript", "React", "Hono", "PostgreSQL", "Cloudflare Workers"],
+    technologies: ["TypeScript", "React", "Hono", "Cloudflare D1", "Cloudflare Workers"],
     preview: "brand",
     screenshot: { src: "/assets/projects/quicklogo.webp", alt: "QuickLogo brand identity workspace" },
     links: {
       live: "https://quicklogo.pages.dev/",
       github: "https://github.com/althaf-ka/quick-logo",
+    },
+    featured: true,
+  },
+  {
+    slug: "commerce-ops-recovery-mcp",
+    title: "Commerce Operations Recovery MCP",
+    description:
+      "A remote MCP server that investigates failed commerce webhooks and safely recovers eligible orders through approved, idempotent transactions.",
+    category: "Developer infrastructure",
+    technologies: [
+      "TypeScript",
+      "Hono",
+      "Cloudflare Workers",
+      "Neon",
+      "Model Context Protocol",
+    ],
+    preview: "recovery",
+    screenshot: { src: "/assets/projects/commerce-mcp.webp", alt: "Commerce Operations Recovery MCP project overview" },
+    links: {
+      live: "https://commerce-ops-recovery-mcp.demostore.workers.dev/",
+      github: "https://github.com/althaf-ka/commerce-ops-recovery-mcp",
     },
     featured: true,
   },
@@ -62,27 +83,6 @@ export const PROJECTS: Project[] = [
     links: {
       live: "https://anonymousfeedback.gt.tc/",
       github: "https://github.com/althaf-ka/anonymous-feedback-system",
-    },
-    featured: true,
-  },
-  {
-    slug: "commerce-ops-recovery-mcp",
-    title: "Commerce Operations Recovery MCP",
-    description:
-      "A remote MCP server that investigates failed commerce webhooks and safely recovers eligible orders through approved, idempotent transactions.",
-    category: "Developer infrastructure",
-    technologies: [
-      "TypeScript",
-      "Hono",
-      "Cloudflare Workers",
-      "Neon",
-      "Model Context Protocol",
-    ],
-    preview: "recovery",
-    screenshot: { src: "/assets/projects/commerce-mcp.webp", alt: "Commerce Operations Recovery MCP project overview" },
-    links: {
-      live: "https://commerce-ops-recovery-mcp.demostore.workers.dev/",
-      github: "https://github.com/althaf-ka/commerce-ops-recovery-mcp",
     },
     featured: true,
   },

@@ -25,10 +25,10 @@ function resolveSiteUrl() {
 }
 
 export const SITE_DESCRIPTION =
-  "Portfolio of Althaf K.A, a full-stack and product engineer building web applications, AI products, and cloud infrastructure.";
+  "Portfolio of Althaf K.A, a full stack and applied AI engineer building web applications, AI products, and cloud infrastructure.";
 
 export const SITE_NAME = "Althaf K.A";
-export const SITE_TITLE = "Althaf K.A | Full-Stack and Product Engineer";
+export const SITE_TITLE = "Althaf K.A | Full Stack & Applied AI Engineer";
 export const SITE_URL = resolveSiteUrl();
 
 // Pages that define their own openGraph or twitter metadata must pass this explicitly.
@@ -37,7 +37,7 @@ export const SOCIAL_IMAGE = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "Althaf K.A — Full-Stack and Product Engineer",
+  alt: "Althaf K.A — Full Stack & Applied AI Engineer",
 };
 
 export function absoluteUrl(path = "/") {

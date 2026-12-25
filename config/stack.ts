@@ -10,6 +10,7 @@ import {
   GitIcon,
   GithubActions,
   Hono,
+  Java,
   Javascript,
   McpIcon,
   MongodbIcon,
@@ -21,6 +22,7 @@ import {
   Pnpm,
   Postgresql,
   RedisIcon,
+  SpringIcon,
   TailwindIcon,
   Tauri,
   Trpc,
@@ -76,6 +78,19 @@ const ThemedWebhooks = withThemeClasses(
   "dark:[&_path[fill='#4B4B4B']]:fill-current dark:[&_path[fill='#4A4A4A']]:fill-current",
 );
 
+// The icon package only has the modern Angular logo, not the AngularJS shield.
+const AngularJsIcon: Icon = forwardRef<SVGSVGElement, IconProps>(
+  ({ className, "aria-hidden": ariaHidden }, ref) =>
+    createElement(
+      "svg",
+      { ref, className, "aria-hidden": ariaHidden, viewBox: "25 30 200 200" },
+      createElement("path", { fill: "#DD0031", d: "M125 30 31.9 63.2l14.2 123.1L125 230l78.9-43.7 14.2-123.1z" }),
+      createElement("path", { fill: "#C3002F", d: "M125 30v200l78.9-43.7 14.2-123.1z" }),
+      createElement("path", { fill: "#FFF", d: "M125 52.1 66.8 182.6h21.7l11.7-29.2h49.4l11.7 29.2H183zm17 83.3h-34l17-40.9z" }),
+    ),
+);
+AngularJsIcon.displayName = "AngularJsIcon";
+
 export const STACK = [
   // Core Languages & Frontend
   {
@@ -101,6 +116,10 @@ export const STACK = [
   {
     name: "Tailwind CSS",
     icon: TailwindIcon,
+  },
+  {
+    name: "AngularJS",
+    icon: AngularJsIcon,
   },
 
   // Cross-Platform & Desktop / Mobile
@@ -141,6 +160,14 @@ export const STACK = [
   {
     name: "PHP",
     icon: Php,
+  },
+  {
+    name: "Java",
+    icon: Java,
+  },
+  {
+    name: "Spring MVC",
+    icon: SpringIcon,
   },
 
   // Databases, ORMs & BaaS

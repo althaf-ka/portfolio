@@ -23,7 +23,7 @@ export function ExperienceTechnologies({
   return (
     <ul
       aria-label={`${title} technologies`}
-      className="mt-2 flex flex-wrap items-center gap-1"
+      className="flex flex-wrap items-center sm:gap-1"
     >
       {technologies.map((technology) => {
         const Icon = technologyIcons.get(technology) ?? CodeIcon;
@@ -33,7 +33,7 @@ export function ExperienceTechnologies({
             <Tooltip>
               <TooltipTrigger
                 aria-label={technology}
-                className="flex size-9 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="flex size-8 sm:size-9 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Icon className="size-5" aria-hidden="true" />
               </TooltipTrigger>

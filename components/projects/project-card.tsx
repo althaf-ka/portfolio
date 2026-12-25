@@ -20,6 +20,7 @@ const technologyIcons = new Map<string, (typeof STACK)[number]["icon"]>(
 technologyIcons.set("React Native", technologyIcons.get("React")!);
 technologyIcons.set("Stripe", Stripe);
 technologyIcons.set("Neon", NeonIcon);
+technologyIcons.set("Cloudflare D1", technologyIcons.get("Cloudflare")!);
 
 export function ProjectCard({ project }: { project: Project }) {
   const { live, github, screenshots } = project.links;
