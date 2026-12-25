@@ -178,3 +178,35 @@
   opacity: 0.4;
   filter: blur(3px);
 }
+
+/*
+ * Theme switch: the new theme opens in a circle from the toggle.
+ * The browser clips a snapshot, so the page itself restyles only once.
+ * Browsers ignore pointer clicks while it plays, so keep it short.
+ */
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    /* 142% of a circle's reference length is the full diagonal, so every corner is covered. */
+    clip-path: circle(142% at var(--reveal-x) var(--reveal-y));
+  }
+}
+
+.theme-reveal::view-transition-old(root),
+.theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-reveal::view-transition-new(root) {
+  animation: theme-reveal 450ms ease-in-out both;
+}
+
+/* Components must not fade their own colors on top of the reveal. */
+.theme-reveal :not(.theme-icon),
+.theme-reveal ::before,
+.theme-reveal ::after {
+  transition: none !important;
+}
